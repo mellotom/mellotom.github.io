@@ -38,6 +38,8 @@ THEMES = {
                 l=('#F6F5F1', '#ECEAE4', '#141414', '#3A3935', '#6B6862', '#DAD7CF', '#3F74BD', '#FFFFFF')),
  'tg':     dict(d=('#141412', '#1C1C19', '#F2F0EA', '#CFCCC4', '#96938B', '#2C2B28', '#EAB421', '#141412'),
                 l=('#F6F5F1', '#ECEAE4', '#141414', '#3A3935', '#6B6862', '#DAD7CF', '#A87A00', '#FFFFFF')),
+ 'dm':     dict(d=('#141412', '#1C1C19', '#F2F0EA', '#CFCCC4', '#96938B', '#2C2B28', '#3FA7E0', '#141412'),
+                l=('#F6F5F1', '#ECEAE4', '#141414', '#3A3935', '#6B6862', '#DAD7CF', '#1F78A8', '#FFFFFF')),
 }
 KEYS = ['bg', 'pn', 'ink', 'ink2', 'mute', 'hair', 'acc', 'acc-ink']
 theme_css = ''
@@ -102,6 +104,22 @@ def eqmini(W=400, H=120, y0=0):
     return ''.join(s)
 def eqfig():
     return f'<svg viewBox="0 0 400 260" width="100%" role="img" aria-label="the blood_thinner curve: a high pass and a gentle low shelf">{eqmini(400, 236, 12)}</svg>'
+def dimfig():
+    # two speakers folding into one, and a level dropping: mono + dim
+    s = ['<svg viewBox="0 0 400 260" width="100%" role="img" aria-label="stereo folding to mono beside a level meter dropping">']
+    s.append('<rect x="8" y="8" width="384" height="244" rx="6" fill="var(--pn)" stroke="var(--hair)"/>')
+    for x in (70, 170):
+        s.append(f'<rect x="{x - 30}" y="52" width="60" height="96" rx="6" fill="none" stroke="var(--ink)" stroke-width="3"/>')
+        s.append(f'<circle cx="{x}" cy="78" r="10" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="{x}" cy="118" r="20" fill="none" stroke="var(--ink)" stroke-width="3"/>')
+    s.append('<path d="M70 158 Q70 196 120 206 Q170 196 170 158" fill="none" stroke="var(--acc)" stroke-width="3"/>')
+    s.append('<circle cx="120" cy="214" r="12" fill="var(--acc)"/>')
+    for i in range(10):
+        on = i < 4
+        y = 214 - i * 17
+        s.append(f'<rect x="270" y="{y}" width="80" height="12" rx="2" fill="{"var(--acc)" if on else "var(--hair)"}"/>')
+    s.append('<path d="M362 72 v120 m-9 -12 l9 12 l9 -12" fill="none" stroke="var(--ink)" stroke-width="3"/>')
+    s.append('</svg>')
+    return ''.join(s)
 def skinfig():
     # the massiv skin itself: slate panel, light header bars, navy screens, silver knobs with black pointers,
     # and massive-style blue / green / yellow tabs (env / lfo / macro). colours are fixed hex, set as inline
@@ -209,7 +227,7 @@ CARDS = [
       br='[ music ]', sub=['opens linktr.ee']),
  dict(k='mm', slug='tools', n='02', maker='free', kind='pay what you want', h='free tools + downloads', what='m4l devices, ableton presets + serum skins',
       t1='_devices + presets', t2='_each with its own guide', href='/tools/', ext=False, fig=toolsfig(), ratio='400 / 260', mw='400px',
-      br='[ free tools ]', sub=['morpmarker', '·', 'blood_thinner', '·', 'massiv']),
+      br='[ free tools ]', sub=['morpmarker', '·', 'blood_thinner', '·', 'massiv', '·', 'dim!!mono!!']),
  dict(k='tg', slug='travelers-guide', n='03', maker='eurorack', kind='one-page guides', h='travelers guide', what='the welcome center',
       t1='_welcome center', t2='_choose a destination', href='/travelers-guide/', ext=False, fig=sheet(), ratio='400 / 260', mw='400px',
       br='[ the guides ]', sub=['light / dark inside', '·', 'phone friendly', '·', 'print ready']),
@@ -294,10 +312,10 @@ function readable(c,bg,toward){{var out=c,step=0;while(contrast(out,bg)<4.5&&ste
 var seen={{}},pool=[T.accent[0]].concat(T.lanes).filter(function(h){{h=h.toUpperCase();if(seen[h])return false;seen[h]=1;var c=rgb(h),L=lum(c);return hueSat(c)[1]>=0.25&&L>0.02&&L<0.8;}});
 if(!pool.length)pool=[T.accent[0]];
 var picks=[pool[0]];
-while(picks.length<3&&picks.length<pool.length){{var best=null,bestGap=-1;pool.forEach(function(h){{if(picks.indexOf(h)>=0)return;var hh=hueSat(rgb(h))[0],gap=Math.min.apply(null,picks.map(function(p){{var d=Math.abs(hueSat(rgb(p))[0]-hh);return Math.min(d,360-d);}}));if(gap>bestGap){{bestGap=gap;best=h;}}}});picks.push(best);}}
-while(picks.length<3)picks.push(picks[picks.length%pool.length]);
+while(picks.length<4&&picks.length<pool.length){{var best=null,bestGap=-1;pool.forEach(function(h){{if(picks.indexOf(h)>=0)return;var hh=hueSat(rgb(h))[0],gap=Math.min.apply(null,picks.map(function(p){{var d=Math.abs(hueSat(rgb(p))[0]-hh);return Math.min(d,360-d);}}));if(gap>bestGap){{bestGap=gap;best=h;}}}});picks.push(best);}}
+while(picks.length<4)picks.push(picks[picks.length%pool.length]);
 var DARK_BG=rgb("#141412"),LIGHT_BG=rgb("#F6F5F1"),INK_D=rgb("#141414"),INK_L=rgb("#FFFFFF"),css="";
-["music","mm","tg"].forEach(function(k,n){{var c=rgb(picks[n]),d=readable(c,DARK_BG,[255,255,255]),l=readable(c,LIGHT_BG,[0,0,0]);
+["music","mm","tg","dm"].forEach(function(k,n){{var c=rgb(picks[n]),d=readable(c,DARK_BG,[255,255,255]),l=readable(c,LIGHT_BG,[0,0,0]);
  function ink(x){{return contrast(x,INK_D)>=contrast(x,INK_L)?"#141414":"#FFFFFF";}}
  css+=".k-"+k+"{{--acc:"+hex(d)+";--acc-ink:"+ink(d)+"}}html[data-theme=light] .k-"+k+"{{--acc:"+hex(l)+";--acc-ink:"+ink(l)+"}}";}});
 var st=document.createElement("style");st.id="cardacc";st.textContent=css;document.head.appendChild(st);}})();</script>
@@ -311,15 +329,18 @@ open(sys.argv[2], 'w', encoding='utf-8').write(page)
 
 # ---- free tools page (mellotom.music/tools/): one window per free download, each with its product page and a gumroad button
 TOOLS = [
- dict(k='music', slug='blood_thinner', n='01', tot='03', maker='ableton eq eight', kind='preset', h='[ blood_thinner ]', what='clears low-end mud on every track',
+ dict(k='music', slug='blood_thinner', n='01', tot='04', maker='ableton eq eight', kind='preset', h='[ blood_thinner ]', what='clears low-end mud on every track',
       t1='_eq eight preset', t2='_six macros, five bands free', href='/blood-thinner/', ext=False, fig=eqfig(), ratio='400 / 260', mw='400px',
       br='[ quick start ]', dl=GUM['blood_thinner'], sub=['free', '·', 'name your price']),
- dict(k='mm', slug='morpmarker', n='02', tot='03', maker='max for live', kind='device', h='morpmarker', what='splice markers for the morphagene',
+ dict(k='mm', slug='morpmarker', n='02', tot='04', maker='max for live', kind='device', h='morpmarker', what='splice markers for the morphagene',
       t1='_max for live device', t2='_for marking splices', href='/morpmarker/', ext=False, fig=splices(), ratio='400 / 260', mw='400px',
       br='[ quick start ]', dl=GUM['morpmarker'], sub=['free', '·', 'name your price']),
- dict(k='tg', slug='massiv', n='03', tot='03', maker='xfer serum 2', kind='skin', h='[ massiv ]', what='a silver-knob, navy-screen reskin for serum 2',
+ dict(k='tg', slug='massiv', n='03', tot='04', maker='xfer serum 2', kind='skin', h='[ massiv ]', what='a silver-knob, navy-screen reskin for serum 2',
       t1='_serum 2 skin', t2='_1x + 2x, mac + windows', href=GUM['massiv'], ext=True, fig=skinfig(), ratio='400 / 260', mw='400px',
       go='free download', br='[ gumroad ]', sub=['free', '·', 'name your price']),
+ dict(k='dm', slug='dim!!mono!!', n='04', tot='04', maker='ableton audio effect rack', kind='monitoring', h='DIM!!MONO!!', what='reference your mix quieter and in mono',
+      t1='_master bus rack', t2='_normal, mono, dim, dim + mono', href='/dim-mono/', ext=False, fig=dimfig(), ratio='400 / 260', mw='400px',
+      br='[ quick start ]', dl=GUM['dim_mono'], sub=['free', '·', 'name your price']),
 ]
 tp = page
 def _tswap(a, b):
