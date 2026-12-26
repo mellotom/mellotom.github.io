@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>neutron setup · step-by-step</title>
+<meta name="description" content="step-by-step beginner guide: connect a behringer neutron to a behringer u-phoria umc202hd and edifier mr3 speakers, then set up ableton live's audio settings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--cF6F3F2:#F6F3F2;--cEDE6E5:#EDE6E5;--c231B1B:#231B1B;--c4B3E3E:#4B3E3E;--c776968:#776968;--cE2D8D7:#E2D8D7;--cCDBFBE:#CDBFBE;--cB3252B:#B3252B;--cC2601C:#C2601C;--c2F7690:#2F7690;--cB4485A:#B4485A;--c8E6A12:#8E6A12;--c5F6B70:#5F6B70;}html[data-theme="alt"]{--cF6F3F2:#1A1314;--cEDE6E5:#231A1B;--c231B1B:#F3ECEB;--c4B3E3E:#D3C6C5;--c776968:#A39392;--cE2D8D7:#33282A;--cCDBFBE:#463839;--cB3252B:#EE8487;--cC2601C:#F5B47A;--c2F7690:#8FC7D9;--cB4485A:#F6B3BB;--c8E6A12:#EBCB7E;--c5F6B70:#C9CFD1;}.tm{font:inherit;color:inherit;background:none;border:0;padding:0 2px;margin:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}.tm[aria-pressed="true"]{font-weight:700;text-decoration:none;color:var(--cB3252B)}.tm:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.tm-line,.gc{display:none!important}}@media screen and (max-width:899px){.tm-line{order:-1;align-items:flex-start!important}.gc{position:static!important}}</style>
+<style>
+html,body{margin:0;background:var(--cF6F3F2);color:var(--c231B1B)}
+body{font-family:'Archivo',sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--c231B1B)}a:hover{color:var(--cB3252B)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:22px 0 18px;font-family:'Roboto Mono',monospace;font-size:13px;line-height:1.6}
+.top .r{text-align:right}
+h1{margin:6px 0 0;font-weight:900;font-size:min(110px,22vw);line-height:.82;letter-spacing:-.035em}
+.sub{font-weight:900;font-size:min(34px,7.4vw);line-height:1;letter-spacing:-.02em;margin-top:10px}
+.sub span{display:block}.sub span+span{color:var(--cB3252B)}
+.bar{height:12px;background:var(--c231B1B);margin:18px 0 0}
+.stripes{display:flex;flex-direction:column;gap:3px;margin:14px 0 0}.stripes div{height:3px}
+.lede{font-size:19px;line-height:1.5;color:var(--c4B3E3E);margin:22px 0 0}
+.lede b{color:var(--c231B1B)}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;font-family:'Roboto Mono',monospace;font-size:13px;color:var(--c4B3E3E)}
+.kb{font-family:'Roboto Mono',monospace;font-weight:700;font-size:.86em;white-space:nowrap;color:var(--c231B1B);background:var(--cEDE6E5);border:1px solid var(--cCDBFBE);padding:1px 6px}
+.xn{font-family:'Roboto Mono',monospace;font-weight:700;font-size:.66em;color:var(--c2F7690);vertical-align:super;line-height:0;margin-left:2px}
+.toc{margin:26px 0 0;border-top:4px solid var(--c231B1B);padding-top:12px}
+.toc h2{margin:0 0 8px;font-weight:900;font-size:22px}
+.toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+.toc li{font-family:'Roboto Mono',monospace;font-size:14px;line-height:1.9;break-inside:avoid}
+.toc li span{color:var(--c776968);margin-right:8px}
+@media (max-width:600px){.toc ol{columns:1}}
+.part{margin:44px 0 0;border-top:4px solid var(--c231B1B);padding-top:10px;display:flex;align-items:baseline;gap:14px}
+.part span{font-family:'Roboto Mono',monospace;font-size:13px;color:var(--c776968)}
+.part h2{margin:0;font-weight:900;font-size:min(40px,9vw);letter-spacing:-.02em;line-height:1}
+.step{margin:28px 0 0;padding:0 0 22px;border-bottom:1px solid var(--cCDBFBE);scroll-margin-top:16px}
+.sh{display:flex;align-items:center;gap:14px}
+.sn{flex:none;min-width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-family:'Roboto Mono',monospace;font-weight:700;font-size:22px;color:#1D1F21}
+.sh h3{margin:0;font-weight:900;font-size:min(28px,6.6vw);line-height:1.08;letter-spacing:-.015em}
+.step p,.step li{font-size:18px;line-height:1.55;color:var(--c4B3E3E)}
+.step p{margin:12px 0 0}
+.step b{color:var(--c231B1B)}
+.step ol,.step ul{margin:12px 0 0;padding:0 0 0 24px}
+.step li{padding:3px 0}
+.step li::marker{font-family:'Roboto Mono',monospace;font-weight:700;color:var(--c231B1B)}
+.ex{margin:14px 0 0;border-left:3px solid var(--c2F7690);background:color-mix(in srgb,var(--c2F7690) 8%,transparent);padding:10px 14px;font-family:'Roboto Mono',monospace;font-size:14.5px;line-height:1.55;color:var(--c2F7690)}
+.ex .xl{display:block;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.ex b{color:inherit}
+.tbl{margin:14px 0 0;border-top:2px solid var(--c231B1B)}
+.tr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--cE2D8D7)}
+.tr>div:first-child{font-family:'Roboto Mono',monospace;font-weight:700;font-size:15px;color:var(--c231B1B)}
+.tr>div:last-child{font-size:17px;line-height:1.5;color:var(--c4B3E3E)}
+@media (max-width:600px){.tr{grid-template-columns:minmax(0,1fr)}}
+.dz{margin:18px 0 0;border:3px solid var(--cB3252B);background:color-mix(in srgb,var(--cB3252B) 9%,transparent);padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+.dz .t{font-weight:900;font-size:22px;line-height:1.1;color:var(--cB3252B)}
+.dz p{margin:6px 0 0;font-size:17.5px;line-height:1.5;color:var(--c231B1B)}
+.dz b{color:var(--cB3252B)}
+.fig{margin:22px 0 0;background:var(--cEDE6E5);border:2px solid var(--c231B1B);padding:0 16px 16px}
+.fig .fs{display:flex;flex-direction:column;gap:2px;margin:0 -16px 12px}.fig .fs div{height:4px}
+.fig .ft{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.fig .ft span:first-child{font-weight:900;font-size:24px;letter-spacing:-.02em}
+.fig .ft span:last-child{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--c776968)}
+.cflow{display:block;width:100%;height:auto}
+@media (max-width:640px){.cfw{overflow-x:auto;-webkit-overflow-scrolling:touch}.cflow{min-width:560px}.fig .ft span:last-child::after{content:' · swipe to see it all'}}
+.ok{margin:14px 0 0;border:2px solid var(--c231B1B);padding:10px 14px;font-size:17px;line-height:1.5}
+.ok b{color:var(--c231B1B)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;box-sizing:border-box;background:var(--c231B1B);color:var(--cF6F3F2)!important;font-family:'Roboto Mono',monospace;font-weight:700;font-size:14px;text-decoration:none}
+.btn:hover{background:var(--cB3252B)}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0 2px;margin:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.tm[aria-pressed="true"]{font-weight:700;text-decoration:none;color:var(--cB3252B)}
+.foot{margin:44px 0 0;border-top:4px solid var(--c231B1B);padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font-family:'Roboto Mono',monospace;font-size:12px;line-height:1.6;color:var(--c776968)}
+.foot .r{text-align:right;color:var(--c231B1B)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c231B1B);outline-offset:2px}
+@media print{.noprint{display:none!important}html,body{background:#fff!important}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top noprint">
+<div><a href="../" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M13.2 4.5 H1.6 M5.1 1 L1.6 4.5 L5.1 8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>back to the setup sheet</a><br><a href="/neutron-navigator/" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">neutron-navigator</a></div>
+<div class="r">mode ... <button type="button" class="tm" data-t="native" aria-pressed="false">light</button>/<button type="button" class="tm" data-t="alt" aria-pressed="false">dark</button><br><span class="gc" data-l="24" style="visibility: hidden">visitors</span></div>
+</div>
+<h1>neutron</h1>
+<div class="sub"><span>_step-by-step setup</span><span>_from synth to speakers</span></div>
+<div class="bar"></div>
+<div class="stripes" aria-hidden="true"><div style="background: #EE8487"></div><div style="background: #F5B47A"></div><div style="background: #8FC7D9"></div><div style="background: #F6B3BB"></div><div style="background: #EBCB7E"></div><div style="background: #C9CFD1"></div></div>
+<p class="lede">this guide takes you from a Neutron in a box to hearing it through your speakers and inside <b>Ableton Live</b>. go in order, one step at a time.</p>
+<div class="key"><span><span class="kb">GAIN</span> = a knob or button</span><span>› = then</span><span style="color: var(--c2F7690)"><b>blue boxes</b> = explainers: extra info, not a step</span></div>
+<div class="dz" role="note"><svg width="40" height="40" viewBox="0 0 26 26" aria-hidden="true" style="display: block; flex: none"><path d="M13 2 L25 23.5 H1 Z" style="fill:var(--cB3252B)"/><rect x="11.6" y="8.5" width="2.8" height="8.5" style="fill:#FFFFFF"/><rect x="11.6" y="18.6" width="2.8" height="2.8" style="fill:#FFFFFF"/></svg><div><div class="t">danger: keep +48V OFF</div><p>the <b>+48V</b> switch on the <b>back</b> of the U-PHORIA should be <b>off</b> at all times. the only time it goes on is for a <b>condenser microphone</b> plugged in with an XLR mic cable. <b>never</b> turn it on for the Neutron.</p></div></div>
+<div class="fig"><div class="fs" aria-hidden="true"><div style="background: #EE8487"></div><div style="background: #F5B47A"></div><div style="background: #8FC7D9"></div><div style="background: #F6B3BB"></div><div style="background: #EBCB7E"></div><div style="background: #C9CFD1"></div></div><div class="ft"><span>__fig.01 : signal flow</span><span>follow the arrows · ① – ④ = cables</span></div><div class="cfw"><svg class="cflow" viewBox="0 0 600 730" role="img" aria-label="signal flow drawing. 1: a quarter inch cable goes from the neutron rear OUTPUT to INPUT 1 on the front of the u-phoria. 2: a usb cable connects the u-phoria to the mac running ableton live; sound goes to the computer and comes back. 3: two TRS cables go from the u-phoria rear OUTPUTS 1/L and 2/R to the TRS inputs on the back of the active MR3 speaker. 4: the speaker cable joins the active speaker to the passive speaker. the +48V switch on the back of the u-phoria stays off. direct monitor sends the input straight to the outputs, skipping the computer."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--c231B1B)"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--c2F7690)"/></marker></defs><rect x="20" y="16" width="250" height="96" rx="3" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><text x="32" y="40" font-family="Archivo, sans-serif" font-weight="900" font-size="19" style="fill:var(--c231B1B)">NEUTRON</text><text x="32" y="57" font-family="Roboto Mono, monospace" font-size="11" style="fill:var(--c776968)">the synth · one (mono) sound</text><circle cx="240" cy="84" r="7" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="240" cy="84" r="2.6" style="fill:var(--c231B1B)"/><text x="226" y="88" text-anchor="end" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">OUTPUT (back)</text><rect x="330" y="16" width="250" height="96" rx="3" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><text x="342" y="40" font-family="Archivo, sans-serif" font-weight="900" font-size="19" style="fill:var(--c231B1B)">MAC</text><text x="342" y="57" font-family="Roboto Mono, monospace" font-size="11" style="fill:var(--c776968)">running ableton live</text><rect x="346" y="62" width="120" height="34" rx="2" stroke-width="1.2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><text x="406" y="83" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="500" font-size="10" style="fill:var(--c231B1B)">settings › audio</text><rect x="20" y="210" width="560" height="220" rx="3" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><text x="32" y="234" font-family="Archivo, sans-serif" font-weight="900" font-size="19" style="fill:var(--c231B1B)">U-PHORIA UMC202HD</text><text x="566" y="234" text-anchor="end" font-family="Roboto Mono, monospace" font-weight="500" font-size="11" style="fill:var(--c776968)">the audio interface</text><line x1="300" y1="262" x2="300" y2="384" stroke-width="1" stroke-dasharray="3 4" style="stroke:var(--cCDBFBE)"/><text x="102" y="254" text-anchor="start" font-family="Roboto Mono, monospace" font-weight="600" font-size="9.5" style="fill:var(--c776968)">FRONT</text><text x="316" y="254" text-anchor="start" font-family="Roboto Mono, monospace" font-weight="600" font-size="9.5" style="fill:var(--c776968)">BACK</text><circle cx="60" cy="304" r="7" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="60" cy="304" r="2.6" style="fill:var(--c231B1B)"/><text x="60" y="330" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">INPUT 1</text><rect x="102" y="271" width="80" height="18" rx="2" stroke-width="1.2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><text x="142" y="284" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">LINE</text><rect x="102" y="295" width="80" height="18" rx="2" stroke-width="1.2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><text x="142" y="308" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">PAD off</text><rect x="102" y="319" width="80" height="18" rx="2" stroke-width="1.2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><text x="142" y="332" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">GAIN</text><circle cx="202" cy="280" r="5" style="fill:#3FA34D"/><circle cx="202" cy="304" r="5" style="fill:var(--cB3252B)"/><text x="212" y="284" text-anchor="start" font-family="Roboto Mono, monospace" font-weight="500" font-size="10" style="fill:var(--c231B1B)">SIG</text><text x="212" y="308" text-anchor="start" font-family="Roboto Mono, monospace" font-weight="500" font-size="10" style="fill:var(--c231B1B)">CLIP</text><rect x="102" y="343" width="122" height="20" rx="2" stroke-width="1.2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><text x="163" y="357" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="9.5" style="fill:var(--c231B1B)">DIRECT MONITOR</text><circle cx="240" cy="353" r="9" stroke-width="1.5" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><line x1="240" y1="353" x2="240" y2="345" stroke-width="1.5" style="stroke:var(--c231B1B)"/><text x="240" y="378" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="9.5" style="fill:var(--c231B1B)">OUTPUT</text><circle cx="340" cy="304" r="7" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="340" cy="304" r="2.6" style="fill:var(--c231B1B)"/><text x="340" y="330" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">USB</text><circle cx="470" cy="304" r="7" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="470" cy="304" r="2.6" style="fill:var(--c231B1B)"/><circle cx="530" cy="304" r="7" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="530" cy="304" r="2.6" style="fill:var(--c231B1B)"/><text x="470" y="289" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">1/L</text><text x="530" y="289" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c231B1B)">2/R</text><text x="500" y="254" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="9.5" style="fill:var(--c776968)">OUTPUTS</text><rect x="330" y="340" width="66" height="26" rx="2" stroke-width="1.6" style="fill:var(--cF6F3F2);stroke:var(--cB3252B)"/><text x="363" y="358" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="11" style="fill:var(--cB3252B)">+48V</text><g transform="translate(404 341)"><path d="M13 2 L25 23.5 H1 Z" style="fill:var(--cB3252B)"/><rect x="11.6" y="8.5" width="2.8" height="8.5" style="fill:#FFFFFF"/><rect x="11.6" y="18.6" width="2.8" height="2.8" style="fill:#FFFFFF"/></g><text x="363" y="384" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="11.5" style="fill:var(--cB3252B)">keep OFF</text><path d="M67 304 H86 V398 H470 V320" fill="none" stroke-width="2" stroke-dasharray="6 5" style="stroke:var(--c2F7690)" marker-end="url(#ahb)"/><text x="265" y="418" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="10.5" style="fill:var(--c2F7690)">direct monitor: input › outputs, skips the computer</text><path d="M240 91 V160 H60 V292" fill="none" stroke-width="3" style="stroke:var(--c231B1B)" marker-end="url(#ah)"/><circle cx="150" cy="160" r="12" style="fill:var(--c231B1B)"/><text x="150" y="165" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="13" style="fill:var(--cF6F3F2)">1</text><text x="168" y="182" text-anchor="start" font-family="Roboto Mono, monospace" font-weight="600" font-size="11" style="fill:var(--c231B1B)">¼-inch cable</text><path d="M340 292 V172 H455 V114" fill="none" stroke-width="3" style="stroke:var(--c231B1B)" marker-start="url(#ah)" marker-end="url(#ah)"/><circle cx="398" cy="172" r="12" style="fill:var(--c231B1B)"/><text x="398" y="177" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="13" style="fill:var(--cF6F3F2)">2</text><text x="466" y="146" text-anchor="start" font-family="Roboto Mono, monospace" font-weight="600" font-size="11" style="fill:var(--c231B1B)">USB · sound goes in</text><text x="466" y="160" text-anchor="start" font-family="Roboto Mono, monospace" font-weight="600" font-size="11" style="fill:var(--c231B1B)">and comes back out</text><rect x="320" y="496" width="200" height="200" rx="4" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="420" cy="550" r="16" stroke-width="2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><circle cx="420" cy="614" r="38" stroke-width="2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><circle cx="420" cy="614" r="12" style="fill:var(--c231B1B)"/><text x="420" y="680" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="16" style="fill:var(--c231B1B)">MR3 · ACTIVE</text><text x="420" y="518" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="500" font-size="9.5" style="fill:var(--c776968)">has the knobs + power</text><rect x="20" y="496" width="200" height="200" rx="4" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="120" cy="550" r="16" stroke-width="2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><circle cx="120" cy="614" r="38" stroke-width="2" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><circle cx="120" cy="614" r="12" style="fill:var(--c231B1B)"/><text x="120" y="680" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="16" style="fill:var(--c231B1B)">MR3 · PASSIVE</text><text x="120" y="518" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="500" font-size="9.5" style="fill:var(--c776968)">no power cable</text><rect x="530" y="520" width="64" height="96" rx="2" stroke-width="1.5" style="fill:var(--cEDE6E5);stroke:var(--c231B1B)"/><circle cx="548" cy="560" r="7" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="548" cy="560" r="2.6" style="fill:var(--c231B1B)"/><circle cx="578" cy="560" r="7" stroke-width="2" style="fill:var(--cF6F3F2);stroke:var(--c231B1B)"/><circle cx="578" cy="560" r="2.6" style="fill:var(--c231B1B)"/><text x="548" y="584" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="10" style="fill:var(--c231B1B)">L</text><text x="578" y="584" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="10" style="fill:var(--c231B1B)">R</text><text x="562" y="604" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="9" style="fill:var(--c231B1B)">back · TRS</text><line x1="520" y1="568" x2="530" y2="568" stroke-width="1.5" stroke-dasharray="2 2" style="stroke:var(--c231B1B)"/><path d="M470 316 V466 H548 V548" fill="none" stroke-width="3" style="stroke:var(--c231B1B)" marker-end="url(#ah)"/><path d="M530 316 V450 H578 V548" fill="none" stroke-width="3" style="stroke:var(--c231B1B)" marker-end="url(#ah)"/><circle cx="505" cy="466" r="12" style="fill:var(--c231B1B)"/><text x="505" y="471" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="13" style="fill:var(--cF6F3F2)">3</text><text x="458" y="470" text-anchor="end" font-family="Roboto Mono, monospace" font-weight="600" font-size="11" style="fill:var(--c231B1B)">2 TRS cables</text><path d="M320 650 H226" fill="none" stroke-width="3" style="stroke:var(--c231B1B)" marker-end="url(#ah)"/><circle cx="272" cy="650" r="12" style="fill:var(--c231B1B)"/><text x="272" y="655" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="13" style="fill:var(--cF6F3F2)">4</text><text x="270" y="720" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="11" style="fill:var(--c231B1B)">speaker cable (in the MR3 box)</text></svg></div></div>
+<nav class="toc"><h2>the steps</h2><ol><li><span>01</span><a href="#cables" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">get your cables ready</a></li><li><span>02</span><a href="#neutron" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">plug the Neutron into the U-PHORIA</a></li><li><span>03</span><a href="#front" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">set the buttons on the U-PHORIA</a></li><li><span>04</span><a href="#48v" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">⚠ +48V: leave it off</a></li><li><span>05</span><a href="#usb" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">plug the U-PHORIA into your Mac</a></li><li><span>06</span><a href="#speakers" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">wire up the MR3 speakers</a></li><li><span>07</span><a href="#power" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">turn everything on, in order</a></li><li><span>08</span><a href="#levels" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">get a good level</a></li><li><span>09</span><a href="#direct" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">direct monitor: when to use it</a></li><li><span>10</span><a href="#open" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">open ableton’s settings</a></li><li><span>11</span><a href="#tab" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">click the Audio tab</a></li><li><span>12</span><a href="#devices" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">choose the U-PHORIA</a></li><li><span>13</span><a href="#rate" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">set the sample rate</a></li><li><span>14</span><a href="#buffer" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">set the buffer size</a></li><li><span>15</span><a href="#test" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">test it: hear the Neutron in ableton</a></li><li><span>16</span><a href="#help" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">no sound? check these</a></li></ol></nav>
+<div class="part"><span>part 1</span><h2>wire it up</h2></div>
+<section class="step" id="cables"><div class="sh"><span class="sn" style="background: #EE8487">01</span><h3>get your cables ready</h3></div>
+<p>you need four kinds of cable. lay them out before you start:</p>
+<div class="tbl"><div class="tr"><div>① ¼-inch cable</div><div>Neutron › U-PHORIA. the big plug, like a guitar cable.</div></div><div class="tr"><div>② USB cable</div><div>U-PHORIA › your Mac.</div></div><div class="tr"><div>③ 2 TRS cables</div><div>U-PHORIA › the MR3 speakers. one for left, one for right.</div></div><div class="tr"><div>④ speaker cable</div><div>active MR3 › passive MR3. it comes in the MR3 box.</div></div></div>
+<div class="ex" role="note"><span class="xl">explainer 1</span>a <b>TS</b> plug has <b>one</b> black ring on the tip. a <b>TRS</b> plug has <b>two</b>. for cable ① either kind works. for cable ③ use TRS: TRS cables are “balanced”, which means they cancel out buzz and hum the cable picks up along the way.</div>
+</section><section class="step" id="neutron"><div class="sh"><span class="sn" style="background: #F5B47A">02</span><h3>plug the Neutron into the U-PHORIA</h3></div>
+<ol>
+<li>find the <b>OUTPUT</b> jack on the <b>back</b> of the Neutron (not the PHONES jack next to it — that one is for headphones).</li>
+<li>plug one end of the ¼-inch cable ① into it.</li>
+<li>plug the other end into <b>INPUT 1</b> on the <b>front</b> of the U-PHORIA.</li>
+</ol>
+<div class="ex" role="note"><span class="xl">explainer 2</span>INPUT 1 is a “combo” jack: the middle takes a ¼-inch plug, and the three little holes around it take an XLR microphone cable. push the ¼-inch plug straight into the middle.</div>
+</section><section class="step" id="front"><div class="sh"><span class="sn" style="background: #8FC7D9">03</span><h3>set the buttons on the U-PHORIA</h3></div>
+<p>before any sound comes in, set the front panel like this:</p>
+<div class="tbl"><div class="tr"><div><span class="kb">LINE / INST</span></div><div>set to <b>LINE</b>. the Neutron sends a “line level” signal. <b>INST</b> is only for a guitar or bass plugged straight in.</div></div><div class="tr"><div><span class="kb">PAD</span></div><div>leave it <b>off</b>. it’s only for when a sound is too loud even with GAIN turned all the way down.</div></div><div class="tr"><div><span class="kb">GAIN</span></div><div>turn it <b>all the way down</b> (all the way counter-clockwise). you’ll set it properly in step 08.</div></div><div class="tr"><div><span class="kb">DIRECT MONITOR</span></div><div>leave it <b>off</b> for now. step 09 explains when to use it.</div></div><div class="tr"><div><span class="kb">OUTPUT</span></div><div>turn it <b>down</b>. this is the speaker volume.</div></div></div>
+<div class="ex" role="note"><span class="xl">explainer 3</span>“line level” is the strong signal that synths, drum machines and phones send out. a guitar pickup makes a much weaker signal, so the INST setting boosts it and changes how the input listens to it. on the Neutron, INST would make things too loud.</div>
+<p>and here’s what the lights mean:</p>
+<div class="tbl"><div class="tr"><div>SIG (green)</div><div>sound is coming in. it should flicker when you play.</div></div><div class="tr"><div>CLIP (red)</div><div>too loud! turn GAIN down until it never lights.</div></div><div class="tr"><div>+48V (red)</div><div>phantom power is on. this should be <b>dark</b> — see the next step.</div></div></div>
+<div class="ex" role="note"><span class="xl">explainer 4</span>“clipping” means the sound is so loud that the top of the wave gets chopped off. it sounds crunchy and broken, and it can’t be fixed later.</div>
+</section><section class="step" id="48v"><div class="sh"><span class="sn" style="background: #EE8487">04</span><h3>⚠ +48V: leave it off</h3></div>
+<div class="dz" role="note"><svg width="40" height="40" viewBox="0 0 26 26" aria-hidden="true" style="display: block; flex: none"><path d="M13 2 L25 23.5 H1 Z" style="fill:var(--cB3252B)"/><rect x="11.6" y="8.5" width="2.8" height="8.5" style="fill:#FFFFFF"/><rect x="11.6" y="18.6" width="2.8" height="2.8" style="fill:#FFFFFF"/></svg><div><div class="t">danger: keep +48V OFF</div><p>the <b>+48V</b> switch on the <b>back</b> of the U-PHORIA should be <b>off</b> at all times. the only time it goes on is for a <b>condenser microphone</b> plugged in with an XLR mic cable. <b>never</b> turn it on for the Neutron.</p></div></div>
+<p>the switch lives on the <b>back</b> of the U-PHORIA. there’s a matching <b>+48V</b> light on the front so you can see if it’s on.</p>
+<ul>
+<li><b>turn it on only for:</b> a condenser microphone plugged in with an XLR cable (the cable with three pins).</li>
+<li><b>never for:</b> the Neutron, keyboards, guitars, or anything plugged in with a ¼-inch cable.</li>
+<li><b>before you flip it:</b> turn the speakers down, because switching it makes a pop.</li>
+<li><b>when the mic is done:</b> flip it back <b>off</b>.</li>
+<li>one switch powers <b>both</b> inputs at the same time.</li>
+</ul>
+<div class="ex" role="note"><span class="xl">explainer 5</span>“phantom power” sends 48 volts of electricity up the cable to power a microphone that needs it. gear that doesn’t need it can buzz, pop loudly, or get damaged. if you’re not sure — leave it off.</div>
+</section><section class="step" id="usb"><div class="sh"><span class="sn" style="background: #EBCB7E">05</span><h3>plug the U-PHORIA into your Mac</h3></div>
+<ol>
+<li>plug the USB cable ② into the <b>back</b> of the U-PHORIA.</li>
+<li>plug the other end into your Mac.</li>
+<li>the light on the front of the U-PHORIA comes on.</li>
+</ol>
+<div class="ex" role="note"><span class="xl">explainer 6</span>the U-PHORIA has no power button. it gets its power from the USB cable, so it turns on when the Mac is on. the same cable also carries the sound to the computer and back.</div>
+</section><section class="step" id="speakers"><div class="sh"><span class="sn" style="background: #C9CFD1">06</span><h3>wire up the MR3 speakers</h3></div>
+<p>one MR3 speaker is <b>active</b> (it has the knobs and the power cord). the other is <b>passive</b> (it gets its power and sound from the active one).</p>
+<ol>
+<li>plug one TRS cable ③ into <b>OUTPUT 1/L</b> on the back of the U-PHORIA and the other end into the <b>left</b> TRS input on the back of the active MR3.</li>
+<li>plug the second TRS cable into <b>OUTPUT 2/R</b> and the other end into the <b>right</b> TRS input. check the small labels next to each jack.</li>
+<li>connect the two speakers with the speaker cable ④ from the MR3 box.</li>
+<li>plug the power cord into the <b>active</b> speaker only.</li>
+</ol>
+<div class="ex" role="note"><span class="xl">explainer 7</span>L = left, R = right. if they’re swapped, sounds that should be on the left come out on the right.</div>
+<div class="ex" role="note"><span class="xl">explainer 8</span>headphones plugged into the MR3 mute the speakers. if the speakers go silent, check for headphones.</div>
+</section><section class="step" id="power"><div class="sh"><span class="sn" style="background: #EE8487">07</span><h3>turn everything on, in order</h3></div>
+<ol>
+<li>make sure the MR3 volume and the U-PHORIA <b>OUTPUT</b> knob are turned down.</li>
+<li>turn on the <b>Neutron</b> (the switch on its back).</li>
+<li>check the <b>U-PHORIA</b> is on (its light is lit).</li>
+<li>turn on the <b>speakers last</b>: press and hold the MR3 volume knob for about 1.5 seconds.</li>
+</ol>
+<p>when you’re finished, do it backwards: <b>speakers off first</b>, then everything else.</p>
+<div class="ex" role="note"><span class="xl">explainer 9</span>switching gear on or off can send a loud “pop” down the cables. if the speakers are the last thing on and the first thing off, they’re never on when the pop happens — your ears and speakers stay safe.</div>
+</section><section class="step" id="levels"><div class="sh"><span class="sn" style="background: #F5B47A">08</span><h3>get a good level</h3></div>
+<p>this is the most important part. you want the sound coming in strong, but never too loud.</p>
+<ol>
+<li>start with U-PHORIA <b>GAIN</b> all the way down.</li>
+<li>turn the Neutron’s <b>VOLUME</b> knob up.</li>
+<li>play the <b>loudest</b> sound you plan to use. no keyboard plugged into the Neutron? turn <b>VCA BIAS</b> up and it plays one steady note.</li>
+<li>slowly turn <b>GAIN</b> up. stop when the green <b>SIG</b> light flickers and the red <b>CLIP</b> light <b>never</b> comes on.</li>
+<li>later, in ableton (step 15), the meter on your track should move up but stay in the green and never reach the top.</li>
+</ol>
+<div class="ex" role="note"><span class="xl">explainer 10</span>leave some space above your loudest sound. that space is called <b>headroom</b>. a recording that’s a little quiet is easy to fix later. one that’s too loud (clipped) is not.</div>
+<div class="ok"><b>to make it louder in the room, turn up OUTPUT — not GAIN.</b> GAIN changes what goes into the computer. OUTPUT (and the MR3 knob) only change how loud you hear it. bring OUTPUT up slowly until it’s comfortable.</div>
+</section><section class="step" id="direct"><div class="sh"><span class="sn" style="background: #8FC7D9">09</span><h3>direct monitor: when to use it</h3></div>
+<p><b>DIRECT MONITOR</b> sends INPUT 1 straight to your speakers and headphones, skipping the computer. the blue dashed line in the drawing at the top shows its shortcut.</p>
+<div class="tbl"><div class="tr"><div>off (normal)</div><div>you hear the Neutron through ableton, with any effects you add there.</div></div><div class="tr"><div>on</div><div>when you notice a delay between playing and hearing it, or when ableton isn’t open and you just want to hear the Neutron.</div></div></div>
+<p><b>watch out:</b> if DIRECT MONITOR is on <b>and</b> your ableton track is listening too (Monitor set to In), you’ll hear the Neutron twice. it sounds hollow and swirly. use one or the other.</p>
+<div class="ex" role="note"><span class="xl">explainer 11</span>sound that goes through the computer arrives a tiny bit late, because the computer needs a moment to work on it. that delay is called <b>latency</b>. direct monitor skips the computer, so there’s zero latency.</div>
+</section>
+<div class="part"><span>part 2</span><h2>set up ableton</h2></div>
+<section class="step" id="open"><div class="sh"><span class="sn" style="background: #F6B3BB">10</span><h3>open ableton’s settings</h3></div>
+<ol>
+<li>open <b>Ableton Live</b>.</li>
+<li>click the <b>Live</b> menu at the top-left of the screen, then click <b>Settings</b>.</li>
+<li>or use the shortcut: hold <span class="kb">⌘ command</span> and press <span class="kb">,</span> (the comma key).</li>
+</ol>
+<div class="ex" role="note"><span class="xl">explainer 12</span>older versions of Live call this window <b>Preferences</b> instead of Settings. it’s the same window.</div>
+</section><section class="step" id="tab"><div class="sh"><span class="sn" style="background: #EBCB7E">11</span><h3>click the Audio tab</h3></div>
+<p>down the left side of the window is a list of tabs. click <b>Audio</b>. everything in the next steps is on this tab.</p>
+</section><section class="step" id="devices"><div class="sh"><span class="sn" style="background: #C9CFD1">12</span><h3>choose the U-PHORIA</h3></div>
+<p>at the top of the Audio tab are three dropdown menus. set them in this order:</p>
+<div class="tbl"><div class="tr"><div>1 · Driver Type</div><div><b>CoreAudio</b>. always do this one first — the other two menus only show the right choices after it’s set.</div></div><div class="tr"><div>2 · Audio Input Device</div><div>the U-PHORIA (it shows up as <b>UMC202HD</b>).</div></div><div class="tr"><div>3 · Audio Output Device</div><div>the U-PHORIA (<b>UMC202HD</b>) again.</div></div></div>
+<div class="ex" role="note"><span class="xl">explainer 13</span>CoreAudio is the part of the Mac that talks to audio gear. the input device is where sound comes <b>in</b> from (the Neutron, through the U-PHORIA). the output device is where sound goes <b>out</b> to (the speakers, through the U-PHORIA).</div>
+</section><section class="step" id="rate"><div class="sh"><span class="sn" style="background: #EE8487">13</span><h3>set the sample rate</h3></div>
+<p>find <b>Sample Rate</b> on the same tab and set it to <b>48000</b>.</p>
+<ul>
+<li>it should be at least <b>44100</b>.</li>
+<li>Tom runs his sessions at <b>48000</b> (48 kHz), so use that.</li>
+</ul>
+<div class="ex" role="note"><span class="xl">explainer 14</span>the sample rate is how many tiny snapshots of the sound the computer takes every second. 48000 snapshots a second is plenty for great sound.</div>
+</section><section class="step" id="buffer"><div class="sh"><span class="sn" style="background: #F5B47A">14</span><h3>set the buffer size</h3></div>
+<p>find <b>Buffer Size</b> and start at <b>256 samples</b>.</p>
+<ul>
+<li><b>the rule:</b> use the <b>lowest</b> buffer size that doesn’t make crackling or popping sounds.</li>
+<li><b>hear crackles or pops?</b> raise it one step (256 › 512). that usually stops them.</li>
+<li><b>why not just pick a big one?</b> a bigger buffer adds delay. you turn a knob or play a note, and you hear it a moment later. with a low buffer, you hear changes in ableton right away.</li>
+<li><b>when to change it:</b> raise it when a big session with lots of effects starts crackling. lower it again when you’re playing or recording.</li>
+</ul>
+<div class="ex" role="note"><span class="xl">explainer 15</span>the buffer is like a small bucket the computer fills with sound before it plays it. a small bucket gets to you fast, but the computer has to hurry to keep it full — if it can’t keep up, you hear crackles. a big bucket is easy to keep full, but takes longer to arrive.</div>
+<div class="ex" role="note"><span class="xl">explainer 16</span>Live shows the delay right under the buffer size, in milliseconds (ms), as the overall latency. smaller number = less delay.</div>
+</section><section class="step" id="test"><div class="sh"><span class="sn" style="background: #8FC7D9">15</span><h3>test it: hear the Neutron in ableton</h3></div>
+<p>close the Settings window. now make a track that listens to the Neutron:</p>
+<ol>
+<li>make a new audio track: click the <b>Create</b> menu › <b>Insert Audio Track</b>, or press <span class="kb">⌘ command</span> + <span class="kb">T</span>.</li>
+<li>on the new track, find <b>Audio From</b>. click its top menu and choose <b>Ext. In</b>.</li>
+<li>click the menu right under it and choose <b>1</b> (that’s INPUT 1, where the Neutron is plugged in).</li>
+<li>find <b>Monitor</b> on the same track and click <b>In</b>.</li>
+<li>play the Neutron (or turn up <b>VCA BIAS</b> for a steady note). the meter on the track moves and you hear it through the speakers.</li>
+<li>bring the U-PHORIA <b>OUTPUT</b> knob up slowly until it’s a comfortable volume.</li>
+<li>when you’re done testing, set <b>Monitor</b> back to <b>Auto</b>.</li>
+</ol>
+<div class="ex" role="note"><span class="xl">explainer 17</span>can’t see Audio From or Monitor? they’re in the track’s in / out section. press <span class="kb">⌘ command</span> + <span class="kb">option</span> + <span class="kb">I</span> to show it.</div>
+<div class="ex" role="note"><span class="xl">explainer 18</span><b>Monitor In</b> means “always let me hear this input”. <b>Auto</b> means you hear the input only when the track is armed to record. with Auto, the track won’t double up with DIRECT MONITOR by accident.</div>
+</section><section class="step" id="help"><div class="sh"><span class="sn" style="background: #F6B3BB">16</span><h3>no sound? check these</h3></div>
+<p>go down the list. most problems are one of these:</p>
+<ol>
+<li>is the cable in the Neutron’s <b>OUTPUT</b> jack (not PHONES) and in U-PHORIA <b>INPUT 1</b>?</li>
+<li>does the green <b>SIG</b> light flicker when the Neutron plays? if not, check the Neutron’s <b>VOLUME</b> and the U-PHORIA <b>GAIN</b>.</li>
+<li>is <b>LINE / INST</b> set to LINE, and is <b>PAD</b> off?</li>
+<li>in Settings › Audio: is Driver Type <b>CoreAudio</b> and are both devices the <b>UMC202HD</b>?</li>
+<li>on the track: <b>Audio From</b> = Ext. In / <b>1</b>, <b>Monitor</b> = In, and the track volume isn’t all the way down?</li>
+<li>is the U-PHORIA <b>OUTPUT</b> knob up, is the MR3 on, and is its volume up?</li>
+<li>are headphones plugged into the MR3? that mutes the speakers.</li>
+</ol>
+</section>
+<div class="foot"><div>not affiliated with behringer / music tribe, edifier or ableton<br>source: behringer + edifier manuals</div>
+<div class="r">conceived by&nbsp;<a href="https://linktr.ee/mellotom" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px">mellotom</a>&nbsp;· charlie<br><span style="opacity: .62"><a href="https://mellotom.music/ai-usage-disclaimer/" style="color: inherit; text-underline-offset: 2px">AI Usage Disclaimer</a></span></div></div>
+</div>
+<script>(function(){var r=document.documentElement,K="hn-mode",NAT="light",ALTN="dark";var btns=document.querySelectorAll("button.tm[data-t]");function set(t,save){if(t==="alt"){r.setAttribute("data-theme","alt");}else{r.removeAttribute("data-theme");t="native";}btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-t")===t));});if(save){try{localStorage.setItem(K,t==="alt"?ALTN:NAT);}catch(e){}}}function load(){var v=null;try{v=localStorage.getItem(K);}catch(e){}if(v!=="light"&&v!=="dark"){var hh=new Date().getHours();v=(hh>=7&&hh<19)?"light":"dark";}set(v===ALTN?"alt":"native",false);}load();window.addEventListener("pageshow",load);btns.forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-t"),true);});});})();</script>
+<script data-goatcounter="https://mellotom.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){var e=document.querySelector('.gc');if(!e||!window.fetch)return;var p=e.getAttribute('data-path')||location.pathname,L=+e.getAttribute('data-l')||40;fetch('https://mellotom.goatcounter.com/counter/'+encodeURIComponent(p)+'.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||j.count==null)return;var n=String(j.count).trim();e.textContent='visitors '+new Array(Math.max(3,L-9-n.length)).join('.')+' '+n;e.style.visibility='visible';}).catch(function(){});})();</script>
+</body>
+</html>
